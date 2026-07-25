@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Collection Register — Farmer Producer Group</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="brand">
+      <span class="brand-mark">FPG</span>
+      <div class="brand-text">
+        <h1>Collection Register</h1>
+        <p>Every slip, one record, no disputes.</p>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="new-slip" role="tab" aria-selected="true">New slip</button>
+      <button class="tab-btn" data-tab="register" role="tab" aria-selected="false">Register</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- ============ TASK 1: NEW COLLECTION SLIP ============ -->
+  <section id="new-slip" class="panel active">
+    <div class="slip-form-wrap">
+      <form id="collection-form" class="slip-form" novalidate>
+        <div class="slip-form-header">
+          <span class="eyebrow">Collection point entry</span>
+          <h2>Record a delivery</h2>
+        </div>
+
+        <div class="field-row">
+          <label for="member_id">Member</label>
+          <select id="member_id" name="member_id" required>
+            <option value="">Select member…</option>
+          </select>
+        </div>
+
+        <div class="field-row">
+          <label for="produce_type_id">Produce</label>
+          <select id="produce_type_id" name="produce_type_id" required>
+            <option value="">Select produce…</option>
+          </select>
+        </div>
+
+        <div class="field-grid">
+          <div class="field-row">
+            <label for="quantity">Quantity</label>
+            <div class="input-with-unit">
+              <input type="number" id="quantity" name="quantity" step="0.01" min="0.01" required placeholder="0.00">
+              <span id="unit-label" class="unit-label">unit</span>
+            </div>
+          </div>
+          <div class="field-row">
+            <label for="rate">Rate per unit (₹)</label>
+            <input type="number" id="rate" name="rate" step="0.01" min="0.01" required placeholder="0.00">
+          </div>
+        </div>
+
+        <div class="field-row">
+          <label for="collection_date">Date collected</label>
+          <input type="date" id="collection_date" name="collection_date" required>
+        </div>
+
+        <div class="field-row">
+          <label for="notes">Notes <span class="optional">(optional)</span></label>
+          <input type="text" id="notes" name="notes" maxlength="200" placeholder="e.g. slightly damp, rate adjusted">
+        </div>
+
+        <div class="amount-preview">
+          <span>Amount due</span>
+          <strong id="amount-preview-value">₹0.00</strong>
+        </div>
+
+        <div id="form-message" class="form-message" hidden></div>
+
+        <button type="submit" class="btn-primary">Save slip</button>
+      </form>
+
+      <div class="slip-illustration" aria-hidden="true">
+        <div class="slip-card demo-slip">
+          <div class="slip-perf"></div>
+          <div class="slip-card-body">
+            <span class="slip-serial">SLIP · SPECIMEN</span>
+            <h3>What gets recorded</h3>
+            <ul>
+              <li>Who delivered it</li>
+              <li>What produce, how much</li>
+              <li>Rate agreed that day</li>
+              <li>Amount — calculated by the server, not typed in</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TASK 2: LISTING, SEARCH, FILTER ============ -->
+  <section id="register" class="panel">
+    <div class="register-header">
+      <div>
+        <span class="eyebrow">Every recorded delivery</span>
+        <h2>The register</h2>
+      </div>
+      <div class="register-controls">
+        <input type="search" id="search-input" placeholder="Search member or produce…">
+        <select id="status-filter">
+          <option value="">All statuses</option>
+          <option value="pending">Pending only</option>
+          <option value="paid">Paid only</option>
+        </select>
+      </div>
+    </div>
+
+    <p id="result-count" class="result-count">Loading…</p>
+
+    <div id="register-list" class="register-list"></div>
+  </section>
+
+</main>
+
+<template id="slip-template">
+  <article class="slip-card">
+    <div class="slip-perf"></div>
+    <div class="slip-card-body">
+      <div class="slip-top">
+        <span class="slip-serial"></span>
+        <span class="slip-status"></span>
+      </div>
+      <h3 class="slip-member"></h3>
+      <p class="slip-produce"></p>
+      <div class="slip-figures">
+        <div><span>Qty</span><strong class="slip-qty"></strong></div>
+        <div><span>Rate</span><strong class="slip-rate"></strong></div>
+        <div><span>Amount</span><strong class="slip-amount"></strong></div>
+      </div>
+      <p class="slip-date"></p>
+      <p class="slip-notes"></p>
+      <button class="btn-mark-paid" type="button">Mark as paid</button>
+    </div>
+  </article>
+</template>
+
+<script src="app.js"></script>
+</body>
+</html>
